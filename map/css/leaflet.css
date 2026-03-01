@@ -1,0 +1,12 @@
+/* For standard 256x256 pixel tiles */
+.leaflet-pan-anim .leaflet-tile, 
+.leaflet-zoom-anim .leaflet-tile { 
+    width: 256.5px !important; 
+    height: 256.5px !important; 
+    border: 0px solid transparent; 
+}
+
+/* Optional: Ensure no visible border is set by default */
+.leaflet-tile {
+    border: 0px solid transparent; 
+}

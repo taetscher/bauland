@@ -1,0 +1,21 @@
+@import 'input_forms.css';
+@import 'leaflet.css';
+@import 'gjson_import_export.css';
+
+:root {
+    --label-color: #333;
+    --label-background-color: rgba(227, 245, 255, 0.336);
+    --input-form-bg-color: #f2f8ffc4;
+    --box-shadow-color: rgba(0, 0, 0, 0.15);
+    --box-border-color: #007BFF;
+    --input-button-bg-color: #ffc838;
+    --input-button-bg-color-hover: #ff9838;
+}
+
+#map {
+    position: absolute;
+    top: 0; 
+    right: 0; 
+    bottom: 0; 
+    left: 0;
+}
