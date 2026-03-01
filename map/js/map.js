@@ -1,5 +1,5 @@
-import { add_geoman_toolbar } from "./add_geoman_toolbar.js";
-import { add_geoman_event_listeners } from "./event_listeners.js";
+import { add_geoman_toolbar } from "./geoman/add_geoman_toolbar.js";
+import { add_geoman_event_listeners } from "./geoman/event_listeners.js";
 
 // Initialize Leaflet map
 const maxzoom = 25;

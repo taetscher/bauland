@@ -1,26 +1,19 @@
 import { enableMapDragging, disableMapDragging } from "./handle_geoman_drag.js";
-import { filteredWmsRequestFromGeom } from "./request_filteded_wfs.js";
+import { analyze_bauland } from "../bauland_analysis/analyze_bauland.js";
 
 export function add_geoman_event_listeners(map){
 
     console.log("adding geoman event listeners...")
 
     // listen to when a new layer (feature) is created
-    map.on('pm:create', function(e) {
+    map.on('pm:create', async function(e) {
 
         enableMapDragging(map);
         
         const layer = e.layer;
         const gjson = layer.toGeoJSON();
 
-        console.log(gjson);
-        
-        const url = 'https://wfs.geodienste.ch/npl_nutzungsplanung_v1_2_0/deu';
-        const typename = 'ms:grundnutzung';
-        const epsg = 'urn:ogc:def:crs:EPSG::4326';
-        const wfs_version = "1.1.0"
-        const data = filteredWmsRequestFromGeom(url, typename, wfs_version, epsg, gjson);
-        console.log(data);
+        await analyze_bauland(gjson, map);
 
     });
 

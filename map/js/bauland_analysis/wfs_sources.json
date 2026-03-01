@@ -1,0 +1,23 @@
+{
+    "gebaeude": {
+        "name": "Gebaeude",
+        "uri": "https://geodienste.ch/db/av_situationsplan_oereb_0",
+        "typename": "ms:land_cover_surface_building",
+        "wfs_version": "1.1.0",
+        "srs": "urn:ogc:def:crs:EPSG::4326"
+        },
+    "grundnutzung": {
+        "name": "Grundnutzung",
+        "uri": "https://wfs.geodienste.ch/npl_nutzungsplanung_v1_2_0/deu",
+        "typename": "ms:grundnutzung",
+        "wfs_version": "1.1.0",
+        "srs": "urn:ogc:def:crs:EPSG::4326"
+        },
+    "liegenschaft": {
+        "name": "Liegenschaft",
+        "uri": "https://geodienste.ch/db/av_situationsplan_oereb_0",
+        "typename": "ms:real_estate",
+        "wfs_version": "1.1.0",
+        "srs": "urn:ogc:def:crs:EPSG::4326"
+        }
+}

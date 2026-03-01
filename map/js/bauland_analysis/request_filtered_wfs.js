@@ -1,7 +1,6 @@
-export function filteredWmsRequestFromGeom(url, layername, wfs_version, crs = 'EPSG:4326', filter_geometry){
+export async function filteredWmsRequestFromGeom(url, layername, wfs_version, crs = 'EPSG:4326', filter_geometry){
 
     // convert geojson to gml
-    console.log(filter_geometry);
     const gml_representation = geoJSONPolygonToGML(filter_geometry, crs);
 
     // create xml filter geom
@@ -17,8 +16,6 @@ export function filteredWmsRequestFromGeom(url, layername, wfs_version, crs = 'E
     // create a BBOX
     const bbox = geoJSONToBBox(filter_geometry);
 
-    console.log(xmlFilter);
-
     // create request params
     const params = new URLSearchParams({
         service: "WFS",
@@ -30,20 +27,14 @@ export function filteredWmsRequestFromGeom(url, layername, wfs_version, crs = 'E
         BBOX: bbox
     });
 
-    console.log(`Requesting ${url} with params ${params}`)
+    const response = await fetch(`${url}?${params.toString()}`);
+    
+    console.log("HTTP status:", response.status);
 
-    fetch(`${url}?${params.toString()}`)
-    .then(response => {
-        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-        console.log("HTTP status:", response.status);
-        return response.json(); // parse JSON correctly
-    })
-    .then(data => {
-        console.log("Response data:", data);
-    })
-    .catch(error => {
-        console.error("Error:", error);
-    });
+    const data = await response.json();
+    
+    return data
+
 };
 
 function geoJSONToBBox(geojson) {
@@ -62,8 +53,6 @@ function geoJSONToBBox(geojson) {
 
   
   const bboxString = [minX, minY, maxX, maxY].join(",");
-
-  console.log(bboxString);
 
   return bboxString;
 }
@@ -99,8 +88,6 @@ function geoJSONPolygonToGML(geom, srsName = "EPSG:4326") {
         </gml:LinearRing>
     </gml:exterior>
     </gml:Polygon>`;
-
-    console.log(gmlfilter);
 
     return gmlfilter
 }
